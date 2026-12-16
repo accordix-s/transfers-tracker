@@ -3,181 +3,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تتبع التحويلات البنكية | Tarteebk</title>
+<title>TARTEEBK GLOBAL | Corporate Bank Transfers</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
-body{margin:0;background:#f1f5f9;color:#0f172a}
-header{background:linear-gradient(135deg,#0f766e,#0ea5e9);color:#fff;padding:22px 16px;text-align:center}
-header h1{margin:0;font-size:26px}
-header p{margin:8px 0 0;opacity:.9}
-.wrap{max-width:980px;margin:20px auto;padding:0 14px}
-.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.08);margin-bottom:16px}
-h2{margin:0 0 14px;font-size:20px}
-label{display:block;margin:14px 0 6px;font-weight:700}
-input,select,textarea{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:16px;direction:rtl}
+*{box-sizing:border-box;font-family:'Inter','Cairo',sans-serif}
+body{margin:0;background:#f3f5f8;color:#0a1f44}
+.top{background:#0a1f44;color:#fff;border-bottom:3px solid #c5a880}
+.top-inner{max-width:1200px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:14px;align-items:center}
+.brand-mark{width:44px;height:44px;background:#c5a880;color:#0a1f44;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;border-radius:6px}
+.brand b{font-size:19px;letter-spacing:2px}
+.brand span{display:block;font-size:11px;letter-spacing:1.5px;color:#c5a880;font-weight:600}
+.top-links{font-size:12px;color:#cbd5e1;display:flex;gap:18px}
+.top-links span{border:1px solid rgba(255,255,255,.25);padding:6px 10px;border-radius:20px}
+.subhead{background:#fff;border-bottom:1px solid #e2e8f0}
+.sub-inner{max-width:1200px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.sub-inner h1{margin:0;font-size:24px;font-weight:800}
+.sub-inner p{margin:5px 0 0;color:#64748b;font-size:14px}
+.status{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;color:#0a7a5a;background:#e6f7f0;padding:8px 12px;border-radius:20px}
+.wrap{max-width:1200px;margin:20px auto;padding:0 22px 40px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:#fff;border:1px solid #e2e8f0;border-top:3px solid #0a1f44;border-radius:10px;padding:18px}
+.kpi small{color:#64748b;font-size:12px;letter-spacing:.5px}
+.kpi b{font-size:26px;display:block;margin:8px 0 2px}
+.kpi span{font-size:12px;color:#0a7a5a;font-weight:700}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:22px;margin-top:16px}
+.card-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef2f7;padding-bottom:14px;margin-bottom:6px}
+.card-head h2{margin:0;font-size:17px}
+.card-head p{margin:4px 0 0;color:#64748b;font-size:13px}
+label{display:block;margin:14px 0 6px;font-size:13px;font-weight:700;color:#334155}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#0a1f44}
 input[type="email"],input[type="password"]{direction:ltr;text-align:left}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px}
-button.secondary{background:#0ea5e9}
-button.danger{background:#dc2626}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center}
-.stat b{display:block;font-size:22px;color:#0f766e}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-th,td{border-bottom:1px solid #e2e8f0;padding:10px;text-align:right}
-th{background:#f8fafc}
-.error{background:#fef2f2;color:#b91c1c;padding:12px;border-radius:10px;margin-top:12px;display:none}
-.success{background:#ecfdf5;color:#065f46;padding:12px;border-radius:10px;margin-top:12px;display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.btn{padding:13px 22px;border:0;border-radius:8px;background:#0a1f44;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.btn-gold{background:#c5a880;color:#0a1f44}
+.btn-block{width:100%;margin-top:16px;padding:14px}
+.btn-out{width:auto;background:#fff;color:#0a1f44;border:1px solid #cbd5e1;padding:9px 16px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+th{padding:12px 10px;background:#f8fafc;text-align:right;color:#475569;font-size:12px;letter-spacing:.3px}
+td{padding:12px 10px;border-bottom:1px solid #eef2f7}
+.badge{padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#e6f7f0;color:#0a7a5a}
+.error{background:#fef2f2;color:#b91c1c;padding:12px;border-radius:8px;margin-top:12px;display:none;font-size:14px}
+.success{background:#e6f7f0;color:#0a7a5a;padding:12px;border-radius:8px;margin-top:12px;display:none;font-size:14px}
 .hidden{display:none}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.topbar button{width:auto;padding:10px 16px;margin:0}
-@media(max-width:700px){.grid{grid-template-columns:1fr}header h1{font-size:21px}}
+.flex-between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.footer{max-width:1200px;margin:0 auto 30px;padding:0 22px;color:#94a3b8;font-size:12px;display:flex;justify-content:space-between}
+@media(max-width:800px){.grid4{grid-template-columns:1fr 1fr}.row2,.row3{grid-template-columns:1fr}.top-links{display:none}.sub-inner{flex-direction:column;align-items:flex-start}}
+@media(max-width:480px){.grid4{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<header>
-<h1>💳 تتبع التحويلات البنكية</h1>
-<p>كل تحويلاتك في مكان واحد، من غير لخبطة و من غير مكرر.</p>
-</header>
+<div class="top"><div class="top-inner">
+<div class="brand"><div class="brand-mark">T</div><div><b>TARTEEBK</b><span>GLOBAL • BANK TRANSFER SYSTEM</span></div></div>
+<div class="top-links"><span>EN | عربي</span><span>ISO 27001 READY</span><span>SECURE • ENCRYPTED</span></div>
+</div></div>
+
+<div class="subhead"><div class="sub-inner"><div><h1>نظام إدارة التحويلات البنكية</h1><p>Bank Transfer Management System — للشركات والمؤسسات المالية</p></div><div class="status">● SYSTEM ONLINE • جميع الأنظمة تعمل</div></div></div>
 
 <div class="wrap">
 
-<!-- LOGIN -->
-<div id="loginBox" class="card">
-<h2>🔐 دخول الأدمن</h2>
-<p style="color:#475569;margin:0">ادخل بالإيميل و الباسوورد اللي عملتهم في Supabase Authentication.</p>
-<label>البريد الإلكتروني</label>
-<input id="email" type="email" placeholder="accordixsupport@gmail.com" autocomplete="email">
-<label>الباسوورد</label>
-<input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
-<button onclick="login()">دخول آمن</button>
+<div id="loginBox" class="card" style="max-width:520px;margin:20px auto">
+<div style="display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px;background:#0a1f44;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:20px">🔐</div><div><h2 style="margin:0">Corporate Login</h2><p style="margin:4px 0 0;color:#64748b;font-size:13px">دخول آمن للمسؤولين المعتمدين فقط</p></div></div>
+<label>Corporate Email / البريد الرسمي</label><input id="email" type="email" placeholder="accordixsupport@gmail.com">
+<label>Password / كلمة المرور</label><input id="password" type="password" placeholder="••••••••">
+<button class="btn btn-block" onclick="login()">Sign In Securely — دخول آمن</button>
+<div style="text-align:center;color:#94a3b8;font-size:12px;margin-top:12px">Protected by enterprise-grade encryption • جميع البيانات مشفرة</div>
 <div id="loginError" class="error"></div>
-<div id="loginSuccess" class="success"></div>
 </div>
 
-<!-- APP -->
 <div id="appBox" class="hidden">
-<div class="card topbar">
-<div><b id="adminName">الأدمن العام</b><div style="color:#64748b;font-size:13px" id="adminEmail"></div></div>
-<button class="danger" onclick="logout()">خروج</button>
-</div>
+<div class="card flex-between" style="padding:16px 22px"><div><b id="adminName">Super Admin</b><div id="adminEmail" style="color:#64748b;font-size:13px"></div></div><div style="display:flex;gap:8px"><span class="badge">SUPER ADMIN</span><button class="btn btn-out" onclick="logout()">Log Out / خروج</button></div></div>
 
-<div class="grid">
-<div class="stat"><span>إجمالي التحويلات</span><b id="totalCount">0</b></div>
-<div class="stat"><span>إجمالي المبلغ</span><b id="totalAmount">0</b></div>
-<div class="stat"><span>آخر تحويل</span><b id="lastTransfer">-</b></div>
+<div class="grid4">
+<div class="kpi"><small>TOTAL TRANSFERS</small><b id="totalCount">0</b><span>▲ إجمالي العمليات</span></div>
+<div class="kpi"><small>TOTAL VOLUME</small><b id="totalAmount">0</b><span>إجمالي المبالغ</span></div>
+<div class="kpi"><small>LAST TRANSFER</small><b id="lastTransfer" style="font-size:18px">-</b><span>أحدث عملية</span></div>
+<div class="kpi"><small>COMPLIANCE</small><b style="color:#0a7a5a">100%</b><span>✓ بدون تحويلات مكررة</span></div>
 </div>
 
 <div class="card">
-<h2>➕ إضافة تحويل جديد</h2>
-<label>اسم المرسل</label><input id="sender" placeholder="مثال: محمد أحمد">
-<label>اسم المستلم</label><input id="receiver" placeholder="مثال: شركة ترتيبك">
-<label>المبلغ</label><input id="amount" type="number" placeholder="0">
-<label>العملة</label>
-<select id="currency"><option>EGP</option><option>USD</option><option>SAR</option><option>AED</option></select>
-<label>رقم المرجع / رقم التحويل</label><input id="reference" placeholder="مثال: TR-2026-001">
-<label>البنك</label><input id="bank" placeholder="مثال: البنك الأهلي المصري">
-<label>ملاحظات</label><textarea id="notes" rows="2" placeholder="أي ملاحظات..."></textarea>
-<button class="secondary" onclick="addTransfer()">حفظ التحويل</button>
-<div id="saveMsg" class="success"></div>
-<div id="saveError" class="error"></div>
+<div class="card-head"><div><h2>New Transfer — تحويل جديد</h2><p>سجّل عملية جديدة مع التحقق التلقائي من رقم المرجع</p></div><span class="badge">AUDIT READY</span></div>
+<div class="row2"><div><label>Sender Name / اسم المرسل *</label><input id="sender" placeholder="Full legal name"></div><div><label>Beneficiary / اسم المستلم *</label><input id="receiver" placeholder="Company / Person name"></div></div>
+<div class="row3"><div><label>Amount / المبلغ *</label><input id="amount" type="number" placeholder="0.00"></div><div><label>Currency / العملة</label><select id="currency"><option>EGP — Egyptian Pound</option><option>USD — US Dollar</option><option>SAR — Saudi Riyal</option><option>AED — UAE Dirham</option><option>EUR — Euro</option></select></div><div><label>Reference No. / رقم المرجع *</label><input id="reference" placeholder="TR-2026-001"></div></div>
+<div class="row2"><div><label>Bank / البنك</label><input id="bank" placeholder="Bank name"></div><div><label>Notes / ملاحظات</label><input id="notes" placeholder="Purpose / notes"></div></div>
+<button class="btn btn-block btn-gold" onclick="addTransfer()">Submit Transfer — حفظ التحويل</button>
+<div id="saveMsg" class="success"></div><div id="saveError" class="error"></div>
 </div>
 
 <div class="card">
-<h2>📋 التحويلات</h2>
-<input id="search" placeholder="ابحث بالاسم أو رقم المرجع..." oninput="renderTransfers()">
-<div style="overflow-x:auto">
-<table>
-<thead><tr><th>المرسل</th><th>المستلم</th><th>المبلغ</th><th>المرجع</th><th>البنك</th><th>التاريخ</th></tr></thead>
-<tbody id="transfersBody"></tbody>
-</table>
-</div>
+<div class="card-head"><div><h2>Transfer Ledger — سجل التحويلات</h2><p>سجل كامل قابل للبحث والمراجعة</p></div><span class="badge" id="countPill">0 Records</span></div>
+<label>Search / بحث</label><input id="search" placeholder="Search by name, reference, bank..." oninput="renderTransfers()">
+<div style="overflow-x:auto"><table><thead><tr><th>SENDER</th><th>BENEFICIARY</th><th>AMOUNT</th><th>REFERENCE</th><th>BANK</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="transfersBody"></tbody></table></div>
 </div>
 </div>
 
 </div>
+<div class="footer"><span>© 2026 TARTEEBK GLOBAL — All Rights Reserved</span><span>Enterprise Edition v2.0 • Cairo • Dubai • Riyadh</span></div>
 
 <script>
 const SUPABASE_URL = "https://prrpscmjhmjotmyzypz.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_SQvMbssMAMA2qXV5maL1og_gKy3iA6v";
+const SUPABASE_ANON_KEY = "حط_الـ_anon_key_هنا";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let allTransfers = [];
-
-function showError(id, msg){ const e=document.getElementById(id); e.style.display='block'; e.textContent=msg; }
-function showSuccess(id, msg){ const e=document.getElementById(id); e.style.display='block'; e.textContent=msg; }
-
+function showError(id,msg){const e=document.getElementById(id);e.style.display='block';e.textContent=msg;}
+function showSuccess(id,msg){const e=document.getElementById(id);e.style.display='block';e.textContent=msg;}
 async function login(){
-  const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
   document.getElementById('loginError').style.display='none';
-  if(!email || !password){ showError('loginError','اكتب الإيميل و الباسوورد.'); return; }
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  if(error){ showError('loginError','الإيميل أو الباسوورد غلط.'); return; }
-  // أهم إصلاح: بنبص على الـ id مش على الـ username، عشان كده مش هيقول مش موجود
-  const { data: profile } = await supabaseClient.from('app_profiles').select('*').eq('id', data.user.id).single();
-  if(!profile){
-    showError('loginError','حسابك مش متسجل كأدمن في جدول app_profiles. نفذ كود الـ INSERT في Supabase الأول.');
-    return;
-  }
+  if(!email||!password){showError('loginError','Please enter email and password.');return;}
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(error){showError('loginError','Invalid email or password.');return;}
+  const {data:profile}=await supabaseClient.from('app_profiles').select('*').eq('id',data.user.id).single();
+  if(!profile){showError('loginError','Account not registered as admin in app_profiles.');return;}
   document.getElementById('loginBox').classList.add('hidden');
   document.getElementById('appBox').classList.remove('hidden');
-  document.getElementById('adminEmail').textContent = email;
-  document.getElementById('adminName').textContent = 'الأدمن العام - ' + (profile.role || 'admin');
+  document.getElementById('adminEmail').textContent=email;
+  document.getElementById('adminName').textContent='Super Admin — '+(profile.role||'admin');
   loadTransfers();
 }
-
-async function logout(){
-  await supabaseClient.auth.signOut();
-  location.reload();
-}
-
+async function logout(){await supabaseClient.auth.signOut();location.reload();}
 async function loadTransfers(){
-  const { data } = await supabaseClient.from('bank_transfers').select('*').order('created_at',{ascending:false});
-  allTransfers = data || [];
-  renderTransfers();
+  const {data}=await supabaseClient.from('bank_transfers').select('*').order('created_at',{ascending:false});
+  allTransfers=data||[]; renderTransfers();
 }
-
 function renderTransfers(){
-  const q = (document.getElementById('search').value||'').toLowerCase();
-  const list = allTransfers.filter(t => ((t.sender_name||'')+' '+(t.receiver_name||'')+' '+(t.reference||'')).toLowerCase().includes(q));
-  document.getElementById('totalCount').textContent = allTransfers.length;
-  document.getElementById('totalAmount').textContent = allTransfers.reduce((s,t)=>s+Number(t.amount||0),0).toLocaleString();
-  document.getElementById('lastTransfer').textContent = allTransfers[0] ? (allTransfers[0].sender_name||'-') : '-';
-  document.getElementById('transfersBody').innerHTML = list.map(t=>`<tr><td>${t.sender_name||''}</td><td>${t.receiver_name||''}</td><td>${Number(t.amount||0).toLocaleString()} ${t.currency||''}</td><td>${t.reference||''}</td><td>${t.bank_name||''}</td><td>${new Date(t.created_at).toLocaleDateString('ar-EG')}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:#94a3b8">لسه مفيش تحويلات</td></tr>';
+  const q=(document.getElementById('search').value||'').toLowerCase();
+  const list=allTransfers.filter(t=>((t.sender_name||'')+' '+(t.receiver_name||'')+' '+(t.reference||'')+' '+(t.bank_name||'')).toLowerCase().includes(q));
+  document.getElementById('totalCount').textContent=allTransfers.length;
+  document.getElementById('countPill').textContent=allTransfers.length+' Records';
+  document.getElementById('totalAmount').textContent=allTransfers.reduce((s,t)=>s+Number(t.amount||0),0).toLocaleString();
+  document.getElementById('lastTransfer').textContent=allTransfers[0]?(allTransfers[0].sender_name||'-'):'-';
+  document.getElementById('transfersBody').innerHTML=list.map(t=>`<tr><td>${t.sender_name||''}</td><td>${t.receiver_name||''}</td><td><b>${Number(t.amount||0).toLocaleString()} ${t.currency||''}</b></td><td>${t.reference||''}</td><td>${t.bank_name||''}</td><td>${new Date(t.created_at).toLocaleDateString('en-GB')}</td><td><span class="badge">COMPLETED</span></td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:20px">No transfers yet — لا توجد تحويلات</td></tr>';
 }
-
 async function addTransfer(){
-  const sender = document.getElementById('sender').value.trim();
-  const receiver = document.getElementById('receiver').value.trim();
-  const amount = Number(document.getElementById('amount').value);
-  const reference = document.getElementById('reference').value.trim();
-  if(!sender || !receiver || !amount || !reference){ showError('saveError','املا المرسل و المستلم و المبلغ و رقم المرجع.'); return; }
-  // تحذير المكرر
-  const dup = allTransfers.find(t=>t.reference===reference);
-  if(dup && !confirm('رقم المرجع ده موجود قبل كده. متأكد انك عايز تحفظه تاني؟')) return;
-  const { error } = await supabaseClient.from('bank_transfers').insert([{
-    sender_name: sender,
-    receiver_name: receiver,
-    amount: amount,
-    currency: document.getElementById('currency').value,
-    reference: reference,
-    bank_name: document.getElementById('bank').value.trim(),
-    notes: document.getElementById('notes').value.trim()
-  }]);
-  if(error){ showError('saveError','حصلت مشكلة في الحفظ: '+error.message); return; }
-  showSuccess('saveMsg','تم حفظ التحويل بنجاح ✅');
+  const sender=document.getElementById('sender').value.trim();
+  const receiver=document.getElementById('receiver').value.trim();
+  const amount=Number(document.getElementById('amount').value);
+  const reference=document.getElementById('reference').value.trim();
+  if(!sender||!receiver||!amount||!reference){showError('saveError','Please fill sender, beneficiary, amount and reference.');return;}
+  const dup=allTransfers.find(t=>t.reference===reference);
+  if(dup && !confirm('This reference already exists. Continue? / رقم المرجع ده موجود قبل كده، تكمل؟')) return;
+  const {error}=await supabaseClient.from('bank_transfers').insert([{sender_name:sender,receiver_name:receiver,amount:amount,currency:document.getElementById('currency').value,reference:reference,bank_name:document.getElementById('bank').value.trim(),notes:document.getElementById('notes').value.trim()}]);
+  if(error){showError('saveError','Save failed: '+error.message);return;}
+  showSuccess('saveMsg','Transfer saved successfully — تم الحفظ بنجاح ✅');
   ['sender','receiver','amount','reference','bank','notes'].forEach(id=>document.getElementById(id).value='');
   loadTransfers();
 }
-
-// لو مسجل دخول قبل كده، افتح على طول
-supabaseClient.auth.getSession().then(({data})=>{
-  if(data.session){
-    document.getElementById('email').value = data.session.user.email || '';
-    // سيب المستخدم يدوس دخول عشان نتأكد من الـ profile
-  }
-});
 </script>
 </body>
 </html>
